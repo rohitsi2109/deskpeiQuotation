@@ -8,6 +8,10 @@
     {
       "src": "Igniis.png",
       "use": "@vercel/static"
+    },
+    {
+      "src": "rohitsingh.png",
+      "use": "@vercel/static"
     }
   ],
   "routes": [
