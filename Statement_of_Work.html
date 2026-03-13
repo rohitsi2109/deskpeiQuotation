@@ -27,10 +27,10 @@
       --danger: #EF4444;
       --danger-bg: #FEF2F2;
       --danger-border: #FECACA;
-      --shadow-sm: 0 1px 2px rgba(15,23,42,.05);
-      --shadow-md: 0 4px 12px rgba(15,23,42,.08), 0 1px 3px rgba(15,23,42,.06);
-      --shadow-lg: 0 12px 40px rgba(15,23,42,.1), 0 4px 16px rgba(15,23,42,.06);
-      --shadow-xl: 0 20px 60px rgba(15,23,42,.12), 0 8px 24px rgba(15,23,42,.08);
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, .05);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, .08), 0 1px 3px rgba(15, 23, 42, .06);
+      --shadow-lg: 0 12px 40px rgba(15, 23, 42, .1), 0 4px 16px rgba(15, 23, 42, .06);
+      --shadow-xl: 0 20px 60px rgba(15, 23, 42, .12), 0 8px 24px rgba(15, 23, 42, .08);
       --radius-sm: 8px;
       --radius-md: 12px;
       --radius-lg: 16px;
@@ -40,7 +40,13 @@
     /* ══════════════════════════════════════════════════
        RESET & BASE
     ══════════════════════════════════════════════════ */
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
@@ -51,7 +57,11 @@
       -moz-osx-font-smoothing: grayscale;
     }
 
-    img { max-width: 100%; height: auto; display: block; }
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
 
     /* ══════════════════════════════════════════════════
        LAYOUT
@@ -86,12 +96,13 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(255,255,255,.92);
+      background: rgba(255, 255, 255, .92);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border);
       padding: 12px 24px;
     }
+
     .topbar-inner {
       max-width: 920px;
       margin: 0 auto;
@@ -100,8 +111,16 @@
       justify-content: space-between;
       gap: 12px;
     }
-    .topbar-logo { height: 36px; object-fit: contain; }
-    .topbar-actions { display: flex; gap: 10px; }
+
+    .topbar-logo {
+      height: 36px;
+      object-fit: contain;
+    }
+
+    .topbar-actions {
+      display: flex;
+      gap: 10px;
+    }
 
     .btn {
       display: inline-flex;
@@ -116,17 +135,27 @@
       transition: all .2s ease;
       text-decoration: none;
     }
+
     .btn-secondary {
       background: var(--bg);
       color: var(--text-secondary);
       border: 1px solid var(--border);
     }
-    .btn-secondary:hover { background: var(--border-light); }
+
+    .btn-secondary:hover {
+      background: var(--border-light);
+    }
+
     .btn-primary {
       background: var(--primary);
       color: var(--white);
     }
-    .btn-primary:hover { background: var(--primary-dark); transform: translateY(-1px); box-shadow: var(--shadow-md); }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-md);
+    }
 
     .btn-icon {
       width: 18px;
@@ -148,6 +177,7 @@
       position: relative;
       overflow: hidden;
     }
+
     .hero::before {
       content: '';
       position: absolute;
@@ -155,9 +185,10 @@
       right: -20%;
       width: 500px;
       height: 500px;
-      background: radial-gradient(circle, rgba(255,255,255,.08) 0%, transparent 70%);
+      background: radial-gradient(circle, rgba(255, 255, 255, .08) 0%, transparent 70%);
       border-radius: 50%;
     }
+
     .hero::after {
       content: '';
       position: absolute;
@@ -165,24 +196,28 @@
       left: -10%;
       width: 400px;
       height: 400px;
-      background: radial-gradient(circle, rgba(34,197,94,.12) 0%, transparent 70%);
+      background: radial-gradient(circle, rgba(34, 197, 94, .12) 0%, transparent 70%);
       border-radius: 50%;
     }
-    .hero-content { position: relative; z-index: 1; }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+    }
 
     .hero-logo {
       height: 260px;
       margin: 0 auto 24px;
       object-fit: contain;
-      filter: drop-shadow(0 8px 32px rgba(2,125,253,.25));
+      filter: drop-shadow(0 8px 32px rgba(2, 125, 253, .25));
     }
 
     .hero-badge {
       display: inline-block;
       padding: 5px 16px;
-      background: rgba(2,125,253,.08);
+      background: rgba(2, 125, 253, .08);
       backdrop-filter: blur(8px);
-      border: 1px solid rgba(2,125,253,.15);
+      border: 1px solid rgba(2, 125, 253, .15);
       border-radius: 100px;
       font-size: 11px;
       font-weight: 700;
@@ -198,6 +233,7 @@
       gap: 32px;
       text-align: center;
     }
+
     .hero-meta-label {
       font-size: 10px;
       font-weight: 700;
@@ -206,15 +242,20 @@
       color: var(--primary);
       margin-bottom: 4px;
     }
+
     .hero-meta-value {
       font-size: 14px;
       font-weight: 500;
       color: var(--text-secondary);
     }
+
     .hero-meta-value.mono {
       font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
     }
-    .hero-meta-value.highlight { font-weight: 700; }
+
+    .hero-meta-value.highlight {
+      font-weight: 700;
+    }
 
     /* ══════════════════════════════════════════════════
        DOCUMENT BODY
@@ -231,6 +272,7 @@
       margin-bottom: 6px;
       letter-spacing: -.5px;
     }
+
     .doc-subtitle {
       font-size: 18px;
       font-weight: 500;
@@ -239,7 +281,9 @@
     }
 
     /* ── Sections ── */
-    .section { margin-bottom: 48px; }
+    .section {
+      margin-bottom: 48px;
+    }
 
     .section-header {
       display: flex;
@@ -249,6 +293,7 @@
       padding-bottom: 12px;
       border-bottom: 2px solid var(--border-light);
     }
+
     .section-icon {
       width: 40px;
       height: 40px;
@@ -259,6 +304,7 @@
       justify-content: center;
       flex-shrink: 0;
     }
+
     .section-icon svg {
       width: 20px;
       height: 20px;
@@ -268,6 +314,7 @@
       stroke-linecap: round;
       stroke-linejoin: round;
     }
+
     .section-number {
       font-size: 12px;
       font-weight: 700;
@@ -275,6 +322,7 @@
       text-transform: uppercase;
       letter-spacing: 1px;
     }
+
     .section-title {
       font-size: 22px;
       font-weight: 800;
@@ -287,6 +335,7 @@
       color: var(--text-secondary);
       line-height: 1.7;
     }
+
     .section-text strong {
       color: var(--text-primary);
       font-weight: 600;
@@ -298,6 +347,7 @@
       grid-template-columns: repeat(3, 1fr);
       gap: 16px;
     }
+
     .feature-card {
       padding: 24px;
       border-radius: var(--radius-md);
@@ -305,11 +355,13 @@
       background: var(--white);
       transition: all .25s ease;
     }
+
     .feature-card:hover {
       border-color: var(--primary);
       box-shadow: var(--shadow-md);
       transform: translateY(-2px);
     }
+
     .feature-card-icon {
       width: 36px;
       height: 36px;
@@ -320,6 +372,7 @@
       justify-content: center;
       margin-bottom: 14px;
     }
+
     .feature-card-icon svg {
       width: 18px;
       height: 18px;
@@ -329,15 +382,18 @@
       stroke-linecap: round;
       stroke-linejoin: round;
     }
+
     .feature-card h3 {
       font-size: 15px;
       font-weight: 700;
       color: var(--secondary);
       margin-bottom: 12px;
     }
+
     .feature-card ul {
       list-style: none;
     }
+
     .feature-card li {
       font-size: 13px;
       color: var(--text-secondary);
@@ -345,6 +401,7 @@
       padding-left: 16px;
       position: relative;
     }
+
     .feature-card li::before {
       content: '';
       position: absolute;
@@ -358,7 +415,12 @@
     }
 
     /* ── Tech Pills ── */
-    .pill-group { display: flex; flex-wrap: wrap; gap: 10px; }
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
     .pill {
       display: inline-flex;
       align-items: center;
@@ -369,10 +431,15 @@
       font-weight: 600;
       background: var(--primary-light);
       color: var(--primary);
-      border: 1px solid rgba(2,125,253,.15);
+      border: 1px solid rgba(2, 125, 253, .15);
       transition: all .2s ease;
     }
-    .pill:hover { background: var(--primary); color: var(--white); }
+
+    .pill:hover {
+      background: var(--primary);
+      color: var(--white);
+    }
+
     .pill-dot {
       width: 6px;
       height: 6px;
@@ -387,6 +454,7 @@
       grid-template-columns: 1fr 1fr;
       gap: 10px;
     }
+
     .oos-item {
       display: flex;
       align-items: center;
@@ -398,6 +466,7 @@
       font-size: 13px;
       color: var(--text-secondary);
     }
+
     .oos-x {
       width: 20px;
       height: 20px;
@@ -411,6 +480,7 @@
       font-weight: 800;
       flex-shrink: 0;
     }
+
     .oos-note {
       font-size: 12px;
       color: var(--text-muted);
@@ -426,34 +496,49 @@
       border: 1px solid var(--border);
       overflow: hidden;
     }
+
     table {
       width: 100%;
       border-collapse: collapse;
     }
+
     thead {
       background: var(--secondary);
     }
+
     thead th {
       padding: 14px 20px;
       font-size: 11px;
       font-weight: 700;
       letter-spacing: 1px;
       text-transform: uppercase;
-      color: rgba(255,255,255,.8);
+      color: rgba(255, 255, 255, .8);
       text-align: left;
     }
+
     tbody tr {
       border-bottom: 1px solid var(--border-light);
       transition: background .15s ease;
     }
-    tbody tr:last-child { border-bottom: none; }
-    tbody tr:hover { background: var(--primary-light); }
+
+    tbody tr:last-child {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: var(--primary-light);
+    }
+
     tbody td {
       padding: 16px 20px;
       font-size: 14px;
       color: var(--text-secondary);
     }
-    tbody td:first-child { font-weight: 600; color: var(--text-primary); }
+
+    tbody td:first-child {
+      font-weight: 600;
+      color: var(--text-primary);
+    }
 
     .milestone-badge {
       display: inline-block;
@@ -468,7 +553,10 @@
     /* ══════════════════════════════════════════════════
        PRICING TABLE
     ══════════════════════════════════════════════════ */
-    .pricing-table thead { background: var(--secondary); }
+    .pricing-table thead {
+      background: var(--secondary);
+    }
+
     .pricing-table tbody td.price {
       font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
       font-weight: 600;
@@ -482,6 +570,7 @@
       overflow: hidden;
       margin-top: 20px;
     }
+
     .summary-row {
       display: flex;
       justify-content: space-between;
@@ -490,22 +579,32 @@
       font-size: 14px;
       border-bottom: 1px solid var(--border-light);
     }
-    .summary-row:last-child { border-bottom: none; }
-    .summary-row .label { color: var(--text-secondary); }
+
+    .summary-row:last-child {
+      border-bottom: none;
+    }
+
+    .summary-row .label {
+      color: var(--text-secondary);
+    }
+
     .summary-row .value {
       font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
       font-weight: 600;
       color: var(--text-primary);
     }
+
     .summary-row.total {
       background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
       padding: 20px 24px;
     }
+
     .summary-row.total .label {
-      color: rgba(255,255,255,.85);
+      color: rgba(255, 255, 255, .85);
       font-weight: 600;
       font-size: 15px;
     }
+
     .summary-row.total .value {
       color: var(--white);
       font-size: 28px;
@@ -527,16 +626,29 @@
       transition: all .2s ease;
       margin-bottom: 10px;
     }
+
     .payment-item:hover {
       border-color: var(--primary);
       box-shadow: var(--shadow-sm);
     }
+
     .payment-item:first-child {
       background: var(--primary-light);
-      border-color: rgba(2,125,253,.2);
+      border-color: rgba(2, 125, 253, .2);
     }
-    .payment-label { font-size: 14px; font-weight: 600; color: var(--text-primary); }
-    .payment-desc { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+    .payment-label {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .payment-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
     .payment-amount {
       font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
       font-size: 14px;
@@ -545,6 +657,7 @@
       text-align: right;
       white-space: nowrap;
     }
+
     .payment-pct {
       color: var(--primary);
       font-size: 12px;
@@ -564,7 +677,12 @@
       margin-bottom: 10px;
       transition: all .2s ease;
     }
-    .responsibility-card:hover { border-color: var(--primary); box-shadow: var(--shadow-sm); }
+
+    .responsibility-card:hover {
+      border-color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+
     .responsibility-icon {
       width: 36px;
       height: 36px;
@@ -575,6 +693,7 @@
       justify-content: center;
       flex-shrink: 0;
     }
+
     .responsibility-icon svg {
       width: 18px;
       height: 18px;
@@ -584,13 +703,27 @@
       stroke-linecap: round;
       stroke-linejoin: round;
     }
-    .responsibility-title { font-size: 14px; font-weight: 600; color: var(--text-primary); }
-    .responsibility-desc { font-size: 13px; color: var(--text-muted); margin-top: 2px; }
+
+    .responsibility-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .responsibility-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
 
     /* ══════════════════════════════════════════════════
        TIMELINE VISUAL
     ══════════════════════════════════════════════════ */
-    .timeline { position: relative; padding-left: 32px; }
+    .timeline {
+      position: relative;
+      padding-left: 32px;
+    }
+
     .timeline::before {
       content: '';
       position: absolute;
@@ -601,11 +734,16 @@
       background: linear-gradient(180deg, var(--primary) 0%, var(--accent) 100%);
       border-radius: 2px;
     }
+
     .timeline-item {
       position: relative;
       padding-bottom: 28px;
     }
-    .timeline-item:last-child { padding-bottom: 0; }
+
+    .timeline-item:last-child {
+      padding-bottom: 0;
+    }
+
     .timeline-dot {
       position: absolute;
       left: -32px;
@@ -617,7 +755,11 @@
       border: 3px solid var(--primary);
       z-index: 1;
     }
-    .timeline-item:last-child .timeline-dot { border-color: var(--accent); }
+
+    .timeline-item:last-child .timeline-dot {
+      border-color: var(--accent);
+    }
+
     .timeline-week {
       font-size: 12px;
       font-weight: 700;
@@ -626,12 +768,14 @@
       letter-spacing: .5px;
       margin-bottom: 4px;
     }
+
     .timeline-title {
       font-size: 15px;
       font-weight: 700;
       color: var(--text-primary);
       margin-bottom: 2px;
     }
+
     .timeline-desc {
       font-size: 13px;
       color: var(--text-muted);
@@ -652,6 +796,7 @@
       overflow: hidden;
       margin-bottom: 48px;
     }
+
     .investment-banner::before {
       content: '';
       position: absolute;
@@ -659,31 +804,40 @@
       right: -10%;
       width: 300px;
       height: 300px;
-      background: radial-gradient(circle, rgba(34,197,94,.2) 0%, transparent 70%);
+      background: radial-gradient(circle, rgba(34, 197, 94, .2) 0%, transparent 70%);
       border-radius: 50%;
     }
-    .investment-banner-left { position: relative; z-index: 1; }
+
+    .investment-banner-left {
+      position: relative;
+      z-index: 1;
+    }
+
     .investment-banner-label {
       font-size: 16px;
       font-weight: 600;
       opacity: .9;
     }
+
     .investment-banner-note {
       font-size: 13px;
       opacity: .65;
       margin-top: 4px;
     }
+
     .investment-banner-right {
       position: relative;
       z-index: 1;
       text-align: right;
     }
+
     .investment-banner-amount {
       font-size: 44px;
       font-weight: 900;
       letter-spacing: -1px;
       line-height: 1;
     }
+
     .investment-banner-tag {
       font-size: 11px;
       font-weight: 700;
@@ -700,6 +854,7 @@
       list-style: none;
       counter-reset: terms;
     }
+
     .terms-list li {
       counter-increment: terms;
       padding: 10px 0;
@@ -710,7 +865,11 @@
       display: flex;
       gap: 12px;
     }
-    .terms-list li:last-child { border-bottom: none; }
+
+    .terms-list li:last-child {
+      border-bottom: none;
+    }
+
     .terms-list li::before {
       content: counter(terms, decimal-leading-zero);
       font-size: 12px;
@@ -727,6 +886,7 @@
       text-align: center;
       margin-top: 8px;
     }
+
     .signatures-note {
       font-size: 13px;
       color: var(--text-muted);
@@ -734,6 +894,7 @@
       margin: 0 auto 40px;
       line-height: 1.6;
     }
+
     .signatures-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -741,12 +902,17 @@
       max-width: 560px;
       margin: 0 auto;
     }
-    .sig-block { text-align: center; }
+
+    .sig-block {
+      text-align: center;
+    }
+
     .sig-line {
       height: 80px;
       border-bottom: 2px solid var(--border);
       margin-bottom: 12px;
     }
+
     .sig-label {
       font-size: 11px;
       font-weight: 700;
@@ -755,6 +921,7 @@
       color: var(--primary);
       margin-bottom: 4px;
     }
+
     .sig-name {
       font-size: 13px;
       color: var(--text-muted);
@@ -766,79 +933,161 @@
     ══════════════════════════════════════════════════ */
     .page-footer {
       background: var(--secondary);
-      color: rgba(255,255,255,.6);
+      color: rgba(255, 255, 255, .6);
       padding: 32px 48px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       font-size: 13px;
     }
+
     .footer-left {
       display: flex;
       align-items: center;
       gap: 16px;
     }
+
     .footer-logo {
       height: 24px;
       object-fit: contain;
       opacity: .5;
       filter: brightness(10);
     }
+
     .footer-divider {
       width: 1px;
       height: 16px;
-      background: rgba(255,255,255,.15);
+      background: rgba(255, 255, 255, .15);
     }
+
     .footer-contact {
       display: flex;
       gap: 24px;
       font-size: 12px;
     }
+
     .footer-contact a {
-      color: rgba(255,255,255,.5);
+      color: rgba(255, 255, 255, .5);
       text-decoration: none;
       transition: color .2s;
     }
-    .footer-contact a:hover { color: var(--white); }
+
+    .footer-contact a:hover {
+      color: var(--white);
+    }
 
     /* ══════════════════════════════════════════════════
        RESPONSIVE
     ══════════════════════════════════════════════════ */
     @media (max-width: 768px) {
-      .doc-container { padding: 16px 12px 40px; }
-      .doc-card { border-radius: var(--radius-md); }
-      .hero { padding: 36px 24px 32px; }
-      .hero-logo { height: 160px; }
-      .hero-meta { gap: 20px; }
-      .doc-body { padding: 28px 20px; }
-      .doc-title { font-size: 24px; }
-      .doc-subtitle { font-size: 15px; margin-bottom: 36px; }
-      .section { margin-bottom: 36px; }
-      .section-title { font-size: 18px; }
-      .card-grid { grid-template-columns: 1fr; }
-      .oos-grid { grid-template-columns: 1fr; }
+      .doc-container {
+        padding: 16px 12px 40px;
+      }
+
+      .doc-card {
+        border-radius: var(--radius-md);
+      }
+
+      .hero {
+        padding: 36px 24px 32px;
+      }
+
+      .hero-logo {
+        height: 160px;
+      }
+
+      .hero-meta {
+        gap: 20px;
+      }
+
+      .doc-body {
+        padding: 28px 20px;
+      }
+
+      .doc-title {
+        font-size: 24px;
+      }
+
+      .doc-subtitle {
+        font-size: 15px;
+        margin-bottom: 36px;
+      }
+
+      .section {
+        margin-bottom: 36px;
+      }
+
+      .section-title {
+        font-size: 18px;
+      }
+
+      .card-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .oos-grid {
+        grid-template-columns: 1fr;
+      }
+
       .investment-banner {
         flex-direction: column;
         text-align: center;
         gap: 20px;
         padding: 28px 24px;
       }
-      .investment-banner-right { text-align: center; }
-      .investment-banner-amount { font-size: 36px; }
-      .payment-item { flex-direction: column; align-items: flex-start; gap: 8px; }
-      .payment-amount { text-align: left; }
-      .signatures-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
+
+      .investment-banner-right {
+        text-align: center;
+      }
+
+      .investment-banner-amount {
+        font-size: 36px;
+      }
+
+      .payment-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+
+      .payment-amount {
+        text-align: left;
+      }
+
+      .signatures-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+      }
+
       .page-footer {
         flex-direction: column;
         gap: 16px;
         text-align: center;
         padding: 24px 20px;
       }
-      .footer-left { flex-direction: column; gap: 8px; }
-      .footer-divider { display: none; }
-      .footer-contact { flex-wrap: wrap; justify-content: center; gap: 16px; }
-      .table-wrapper { overflow-x: auto; }
-      table { min-width: 500px; }
+
+      .footer-left {
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .footer-divider {
+        display: none;
+      }
+
+      .footer-contact {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 16px;
+      }
+
+      .table-wrapper {
+        overflow-x: auto;
+      }
+
+      table {
+        min-width: 500px;
+      }
     }
 
     /* ══════════════════════════════════════════════════
@@ -850,19 +1099,31 @@
         print-color-adjust: exact !important;
         color-adjust: exact !important;
       }
-      .topbar { display: none !important; }
-      body { background: var(--white) !important; }
-      .doc-container { padding: 0 !important; }
+
+      .topbar {
+        display: none !important;
+      }
+
+      body {
+        background: var(--white) !important;
+      }
+
+      .doc-container {
+        padding: 0 !important;
+      }
+
       .doc-card {
         border: none !important;
         box-shadow: none !important;
         border-radius: 0 !important;
         max-width: 100% !important;
       }
+
       .no-break {
         break-inside: avoid;
         page-break-inside: avoid;
       }
+
       .feature-card:hover,
       .payment-item:hover,
       .responsibility-card:hover,
@@ -871,6 +1132,7 @@
         transform: none;
         box-shadow: none;
       }
+
       @page {
         margin: 14mm;
         size: A4;
@@ -889,7 +1151,11 @@
       <div class="topbar-inner" style="justify-content:flex-end;">
         <div class="topbar-actions">
           <button class="btn btn-primary" onclick="window.print()">
-            <svg class="btn-icon" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <svg class="btn-icon" viewBox="0 0 24 24">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
             Download PDF
           </button>
         </div>
@@ -941,7 +1207,10 @@
           <section class="section no-break">
             <div class="section-header">
               <div class="section-icon">
-                <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                <svg viewBox="0 0 24 24">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                  <circle cx="12" cy="7" r="4" />
+                </svg>
               </div>
               <div>
                 <p class="section-number">Client Information</p>
@@ -949,20 +1218,35 @@
               </div>
             </div>
             <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
-              <div style="padding:18px 20px; border-radius:var(--radius-sm); border:1px solid var(--border); background:var(--bg);">
-                <p style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:1px; color:var(--text-muted); margin-bottom:6px;">Client Name</p>
+              <div
+                style="padding:18px 20px; border-radius:var(--radius-sm); border:1px solid var(--border); background:var(--bg);">
+                <p
+                  style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:1px; color:var(--text-muted); margin-bottom:6px;">
+                  Client Name</p>
                 <p style="font-size:15px; font-weight:700; color:var(--text-primary);">Desk Pei</p>
               </div>
-              <div style="padding:18px 20px; border-radius:var(--radius-sm); border:1px solid var(--border); background:var(--bg);">
-                <p style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:1px; color:var(--text-muted); margin-bottom:6px;">Project Name</p>
-                <p style="font-size:15px; font-weight:700; color:var(--text-primary);">US Recruitment Communication Portal</p>
+              <div
+                style="padding:18px 20px; border-radius:var(--radius-sm); border:1px solid var(--border); background:var(--bg);">
+                <p
+                  style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:1px; color:var(--text-muted); margin-bottom:6px;">
+                  Project Name</p>
+                <p style="font-size:15px; font-weight:700; color:var(--text-primary);">US Recruitment Communication
+                  Portal</p>
               </div>
-              <div style="padding:18px 20px; border-radius:var(--radius-sm); border:1px solid var(--border); background:var(--bg);">
-                <p style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:1px; color:var(--text-muted); margin-bottom:6px;">Quote ID</p>
-                <p style="font-size:15px; font-weight:600; color:var(--text-primary); font-family:'SF Mono','Fira Code','Consolas',monospace;">SOW-2026-031</p>
+              <div
+                style="padding:18px 20px; border-radius:var(--radius-sm); border:1px solid var(--border); background:var(--bg);">
+                <p
+                  style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:1px; color:var(--text-muted); margin-bottom:6px;">
+                  Quote ID</p>
+                <p
+                  style="font-size:15px; font-weight:600; color:var(--text-primary); font-family:'SF Mono','Fira Code','Consolas',monospace;">
+                  SOW-2026-031</p>
               </div>
-              <div style="padding:18px 20px; border-radius:var(--radius-sm); border:1px solid var(--border); background:var(--bg);">
-                <p style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:1px; color:var(--text-muted); margin-bottom:6px;">Valid Until</p>
+              <div
+                style="padding:18px 20px; border-radius:var(--radius-sm); border:1px solid var(--border); background:var(--bg);">
+                <p
+                  style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:1px; color:var(--text-muted); margin-bottom:6px;">
+                  Valid Until</p>
                 <p style="font-size:15px; font-weight:600; color:var(--text-primary);">April 13, 2026</p>
               </div>
             </div>
@@ -972,7 +1256,11 @@
           <section class="section no-break">
             <div class="section-header">
               <div class="section-icon">
-                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+                <svg viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="10" />
+                  <circle cx="12" cy="12" r="6" />
+                  <circle cx="12" cy="12" r="2" />
+                </svg>
               </div>
               <div>
                 <p class="section-number">Section 01</p>
@@ -990,18 +1278,24 @@
           <section class="section no-break">
             <div class="section-header">
               <div class="section-icon">
-                <svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                <svg viewBox="0 0 24 24">
+                  <polyline points="16 18 22 12 16 6" />
+                  <polyline points="8 6 2 12 8 18" />
+                </svg>
               </div>
               <div>
                 <p class="section-number">Section 02</p>
                 <h2 class="section-title">Scope of Work</h2>
               </div>
             </div>
-            <p class="section-text" style="margin-bottom:20px;">The MVP consists of two distinct interfaces and a centralized backend:</p>
+            <p class="section-text" style="margin-bottom:20px;">The MVP consists of two distinct interfaces and a
+              centralized backend:</p>
             <div class="card-grid">
               <div class="feature-card">
                 <div class="feature-card-icon">
-                  <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                  <svg viewBox="0 0 24 24">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                  </svg>
                 </div>
                 <h3>Admin Interface</h3>
                 <ul>
@@ -1014,7 +1308,12 @@
               </div>
               <div class="feature-card">
                 <div class="feature-card-icon">
-                  <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                  <svg viewBox="0 0 24 24">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                    <circle cx="9" cy="7" r="4" />
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                  </svg>
                 </div>
                 <h3>Staff Interface</h3>
                 <ul>
@@ -1026,7 +1325,12 @@
               </div>
               <div class="feature-card">
                 <div class="feature-card-icon">
-                  <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"/><rect x="2" y="14" width="20" height="8" rx="2" ry="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+                  <svg viewBox="0 0 24 24">
+                    <rect x="2" y="2" width="20" height="8" rx="2" ry="2" />
+                    <rect x="2" y="14" width="20" height="8" rx="2" ry="2" />
+                    <line x1="6" y1="6" x2="6.01" y2="6" />
+                    <line x1="6" y1="18" x2="6.01" y2="18" />
+                  </svg>
                 </div>
                 <h3>Backend &amp; Integration</h3>
                 <ul>
@@ -1043,7 +1347,10 @@
           <section class="section no-break">
             <div class="section-header">
               <div class="section-icon">
-                <svg viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+                <svg viewBox="0 0 24 24">
+                  <polyline points="4 17 10 11 4 5" />
+                  <line x1="12" y1="19" x2="20" y2="19" />
+                </svg>
               </div>
               <div>
                 <p class="section-number">Section 03</p>
@@ -1064,7 +1371,10 @@
           <section class="section no-break">
             <div class="section-header">
               <div class="section-icon" style="background:var(--danger-bg);">
-                <svg viewBox="0 0 24 24" style="stroke:var(--danger);"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+                <svg viewBox="0 0 24 24" style="stroke:var(--danger);">
+                  <circle cx="12" cy="12" r="10" />
+                  <line x1="4.93" y1="4.93" x2="19.07" y2="19.07" />
+                </svg>
               </div>
               <div>
                 <p class="section-number">Section 04</p>
@@ -1084,7 +1394,10 @@
           <section class="section no-break">
             <div class="section-header">
               <div class="section-icon">
-                <svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                <svg viewBox="0 0 24 24">
+                  <line x1="12" y1="1" x2="12" y2="23" />
+                  <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+                </svg>
               </div>
               <div>
                 <p class="section-number">Section 05</p>
@@ -1162,7 +1475,12 @@
           <section class="section no-break">
             <div class="section-header">
               <div class="section-icon">
-                <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                <svg viewBox="0 0 24 24">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                  <line x1="16" y1="2" x2="16" y2="6" />
+                  <line x1="8" y1="2" x2="8" y2="6" />
+                  <line x1="3" y1="10" x2="21" y2="10" />
+                </svg>
               </div>
               <div>
                 <p class="section-number">Section 06</p>
@@ -1201,7 +1519,10 @@
           <section class="section no-break">
             <div class="section-header">
               <div class="section-icon">
-                <svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+                <svg viewBox="0 0 24 24">
+                  <rect x="1" y="4" width="22" height="16" rx="2" ry="2" />
+                  <line x1="1" y1="10" x2="23" y2="10" />
+                </svg>
               </div>
               <div>
                 <p class="section-number">Section 07</p>
@@ -1244,18 +1565,27 @@
           <section class="section no-break">
             <div class="section-header">
               <div class="section-icon">
-                <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                <svg viewBox="0 0 24 24">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                  <line x1="16" y1="13" x2="8" y2="13" />
+                  <line x1="16" y1="17" x2="8" y2="17" />
+                </svg>
               </div>
               <div>
                 <p class="section-number">Section 08</p>
                 <h2 class="section-title">Client Responsibilities (Direct Costs)</h2>
               </div>
             </div>
-            <p class="section-text" style="margin-bottom:16px;">The client is responsible for all third-party costs, billed directly to their own accounts:</p>
+            <p class="section-text" style="margin-bottom:16px;">The client is responsible for all third-party costs,
+              billed directly to their own accounts:</p>
             <div>
               <div class="responsibility-card">
                 <div class="responsibility-icon">
-                  <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                  <svg viewBox="0 0 24 24">
+                    <path
+                      d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+                  </svg>
                 </div>
                 <div>
                   <p class="responsibility-title">Twilio Account</p>
@@ -1264,16 +1594,22 @@
               </div>
               <div class="responsibility-card">
                 <div class="responsibility-icon">
-                  <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                  <svg viewBox="0 0 24 24">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                    <polyline points="22 4 12 14.01 9 11.01" />
+                  </svg>
                 </div>
                 <div>
                   <p class="responsibility-title">10DLC Registration (Mandatory)</p>
-                  <p class="responsibility-desc">Client must complete Brand & Campaign vetting via their Twilio account. Igniis will only assist with guidance.</p>
+                  <p class="responsibility-desc">Client must complete Brand & Campaign vetting via their Twilio account.
+                    Igniis will only assist with guidance.</p>
                 </div>
               </div>
               <div class="responsibility-card">
                 <div class="responsibility-icon">
-                  <svg viewBox="0 0 24 24"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
+                  <svg viewBox="0 0 24 24">
+                    <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z" />
+                  </svg>
                 </div>
                 <div>
                   <p class="responsibility-title">Hosting</p>
@@ -1287,7 +1623,8 @@
           <div class="investment-banner no-break">
             <div class="investment-banner-left">
               <p class="investment-banner-label">Total Project Investment</p>
-              <p class="investment-banner-note">Adjustable based on final agreed features. Inclusive of implementation &amp; handover.</p>
+              <p class="investment-banner-note">Adjustable based on final agreed features. Inclusive of implementation
+                &amp; handover.</p>
             </div>
             <div class="investment-banner-right">
               <p class="investment-banner-amount">&#8377;2,00,000</p>
@@ -1299,7 +1636,9 @@
           <section class="section no-break">
             <div class="section-header">
               <div class="section-icon">
-                <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                <svg viewBox="0 0 24 24">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                </svg>
               </div>
               <div>
                 <p class="section-number">Section 09</p>
@@ -1310,10 +1649,14 @@
               <li>This proposal is valid for <strong>30 days</strong> from the date of issue.</li>
               <li>All payments are to be made via bank transfer or UPI within 7 days of the milestone completion.</li>
               <li>The project timeline begins upon receipt of the advance payment.</li>
-              <li>Any change in scope after project kickoff may require a revised quotation and timeline adjustment.</li>
-              <li>Igniis retains the right to use the project in its portfolio unless a non-disclosure agreement is signed.</li>
-              <li>The client will provide timely feedback during UAT. Delays in feedback may extend the project timeline.</li>
-              <li>Post-launch support (bug fixes only) is included for <strong>30 days</strong> after final deployment.</li>
+              <li>Any change in scope after project kickoff may require a revised quotation and timeline adjustment.
+              </li>
+              <li>Igniis retains the right to use the project in its portfolio unless a non-disclosure agreement is
+                signed.</li>
+              <li>The client will provide timely feedback during UAT. Delays in feedback may extend the project
+                timeline.</li>
+              <li>Post-launch support (bug fixes only) is included for <strong>30 days</strong> after final deployment.
+              </li>
               <li>Third-party service costs (Twilio, hosting, domain) are the sole responsibility of the client.</li>
             </ol>
           </section>
@@ -1326,8 +1669,9 @@
             </p>
             <div class="signatures-grid">
               <div class="sig-block">
-                <div class="sig-line" style="display:flex; align-items:flex-end; justify-content:center; padding-bottom:4px;">
-                  <img src="Rohit LOGO-03.png" alt="Signature" style="height:60px; object-fit:contain; opacity:.85;" />
+                <div class="sig-line"
+                  style="display:flex; align-items:flex-end; justify-content:center; padding-bottom:4px;">
+                  <img src="ROHIT.png" alt="Signature" style="height:60px; object-fit:contain; opacity:.85;" />
                 </div>
                 <p class="sig-label">Authorized Signature</p>
                 <p class="sig-name">Project Lead — Igniis</p>
