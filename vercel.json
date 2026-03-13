@@ -1,0 +1,19 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "Statement_of_Work.html",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "Igniis.png",
+      "use": "@vercel/static"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/",
+      "dest": "/Statement_of_Work.html"
+    }
+  ]
+}
